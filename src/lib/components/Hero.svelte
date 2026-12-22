@@ -52,7 +52,13 @@
 		min-height: 100svh;
 		display: flex;
 		flex-direction: column;
-		padding: 1.25rem var(--gutter) 3rem;
+		padding: 0.75rem var(--gutter) 3rem;
+	}
+
+	@media (min-width: 900px) {
+		.hero {
+			padding-top: 1.25rem;
+		}
 	}
 
 	.bar {
@@ -67,31 +73,44 @@
 		letter-spacing: 0.02em;
 	}
 
+	/* No celular, a logo fica menor para a stack e os repositórios caberem na
+	   primeira tela. */
 	.grid {
+		--logo-size: min(56vw, 26svh);
 		flex: 1;
 		display: grid;
-		gap: 2.5rem;
-		align-items: center;
+		gap: 1rem;
+		align-content: start;
 		justify-items: center;
 		max-width: var(--max);
 		width: 100%;
 		margin: 0 auto;
-		padding-top: 2rem;
+		padding-top: 0.5rem;
 	}
 
 	@media (min-width: 900px) {
 		.grid {
+			--logo-size: min(80vw, 420px);
 			grid-template-columns: auto 1fr;
+			align-content: center;
+			align-items: center;
 			justify-items: start;
 			gap: 4rem;
+			padding-top: 2rem;
 		}
 	}
 
 	.copy {
 		display: flex;
 		flex-direction: column;
-		gap: 1rem;
+		gap: 0.75rem;
 		max-width: 36rem;
+	}
+
+	@media (min-width: 900px) {
+		.copy {
+			gap: 1rem;
+		}
 	}
 
 	.eyebrow {
@@ -100,8 +119,14 @@
 	}
 
 	h1 img {
-		width: min(100%, 280px);
+		width: min(100%, 180px);
 		height: auto;
+	}
+
+	@media (min-width: 900px) {
+		h1 img {
+			width: 280px;
+		}
 	}
 
 	.tagline {
@@ -112,6 +137,13 @@
 
 	.summary {
 		color: var(--muted);
+		font-size: 0.95rem;
+	}
+
+	@media (min-width: 900px) {
+		.summary {
+			font-size: 1rem;
+		}
 	}
 
 	.label {
@@ -132,7 +164,7 @@
 	}
 
 	.stack li {
-		padding: 0.25rem 0.75rem;
+		padding: 0.2rem 0.7rem;
 		border: 1px solid var(--line);
 		border-radius: 999px;
 		font-size: 0.9rem;
@@ -141,6 +173,30 @@
 	.repos {
 		display: flex;
 		flex-wrap: wrap;
-		gap: 0.75rem;
+		gap: 0.5rem;
+	}
+
+	/* No celular: rótulos só para leitores de tela e botões lado a lado. */
+	@media (max-width: 899px) {
+		.label {
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			margin: -1px;
+			overflow: hidden;
+			clip: rect(0, 0, 0, 0);
+			white-space: nowrap;
+		}
+
+		.repos .button {
+			padding: 0.5rem 0.8rem;
+			font-size: 0.9rem;
+		}
+	}
+
+	@media (min-width: 900px) {
+		.repos {
+			gap: 0.75rem;
+		}
 	}
 </style>

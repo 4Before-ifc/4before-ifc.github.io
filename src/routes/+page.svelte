@@ -27,7 +27,11 @@
 	<meta property="og:url" content={SITE_URL} />
 	<meta property="og:title" content={en.meta.title} />
 	<meta property="og:description" content={en.meta.description} />
-	<meta property="og:image" content="{SITE_URL}media/bratz-demo-poster.webp" />
+	<meta property="og:image" content="{SITE_URL}media/bratz-og.jpg" />
+	<meta property="og:image:width" content="1200" />
+	<meta property="og:image:height" content="630" />
+	<meta property="og:image:alt" content={en.how.screens.caixa.alt} />
+	<meta name="twitter:card" content="summary_large_image" />
 </svelte:head>
 
 <main>

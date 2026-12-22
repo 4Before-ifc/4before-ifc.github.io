@@ -8,15 +8,16 @@
 	const SCREENS: readonly ScreenId[] = ['login', 'caixa', 'clientes', 'produtos', 'financas'];
 
 	let video: HTMLVideoElement;
-	// O HTML pré-renderizado sai com controles e sem autoplay (vale também sem
-	// JavaScript). No navegador, sem movimento reduzido, o vídeo toca sozinho.
+	// O HTML pré-renderizado sai sem autoplay (vale também sem JavaScript). No
+	// navegador, sem movimento reduzido, o vídeo toca sozinho. Os controles ficam
+	// sempre: um vídeo em loop que toca sozinho precisa de um jeito de pausar.
 	let autoplay = $state(false);
 
 	onMount(() => {
 		if (prefersReducedMotion()) return;
 		autoplay = true;
 		video.play().catch(() => {
-			// autoplay bloqueado pelo navegador: volta aos controles
+			// autoplay bloqueado pelo navegador: fica parado, com os controles
 			autoplay = false;
 		});
 	});
@@ -51,7 +52,7 @@
 			<video
 				bind:this={video}
 				{autoplay}
-				controls={!autoplay}
+				controls
 				muted
 				loop
 				playsinline

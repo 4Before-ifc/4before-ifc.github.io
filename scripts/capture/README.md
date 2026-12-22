@@ -75,6 +75,8 @@ ffmpeg -y -ss $S -to $E -i $O/raw.webm -an -vf "scale=1280:-2,fps=24" \
 ffmpeg -y -ss $S -to $E -i $O/raw.webm -an -vf "scale=1280:-2,fps=24,format=yuv420p" \
   -c:v libx264 -preset slow -crf 26 -movflags +faststart static/media/bratz-demo.mp4
 ffmpeg -y -i $O/screens/caixa.png -c:v libwebp -quality 82 static/media/bratz-demo-poster.webp
+# link preview (og:image): 1200×630 JPEG, which every social network accepts
+ffmpeg -y -i $O/screens/caixa.png -vf "scale=1200:-1,crop=1200:630:0:60" -q:v 4 static/media/bratz-og.jpg
 for n in login caixa clientes produtos financas; do
   ffmpeg -y -i $O/screens/$n.png -c:v libwebp -quality 82 static/media/screens/$n.webp
 done

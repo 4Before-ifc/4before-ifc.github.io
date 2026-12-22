@@ -167,7 +167,8 @@ test.describe('motion allowed', () => {
 		await page.goto('/');
 		const video = page.locator('video');
 		await expect(video).toHaveAttribute('autoplay');
-		await expect(video).not.toHaveAttribute('controls');
+		// vídeo em loop que toca sozinho precisa de um jeito de pausar (WCAG 2.2.2)
+		await expect(video).toHaveAttribute('controls');
 
 		const logo = page.locator('header svg').first();
 		const before = await logo.evaluate((el) => el.outerHTML + getComputedStyle(el).transform);
@@ -219,4 +220,75 @@ test.describe('Portuguese browser, whole page', () => {
 		await expect(page.getByRole('heading', { level: 2, name: pt.team.title })).toBeAttached();
 		await expect(page.getByRole('contentinfo')).toContainText(pt.footer.next);
 	});
+});
+
+test.describe('first screen on phones', () => {
+	for (const { width, height, locale } of [
+		{ width: 360, height: 740, locale: 'en-US' },
+		{ width: 390, height: 844, locale: 'pt-BR' }
+	]) {
+		test.describe(`${width}x${height} ${locale}`, () => {
+			test.use({ viewport: { width, height }, locale });
+
+			test('shows the stack and both repo links without scrolling', async ({ page }) => {
+				const m = locale === 'pt-BR' ? pt : en;
+				await page.goto('/');
+				await expect(page.locator('main')).toHaveCSS('opacity', '1');
+				for (const name of [m.hero.coreRepo, m.hero.caixaRepo]) {
+					const box = await page.getByRole('link', { name }).boundingBox();
+					expect(box!.y + box!.height, name).toBeLessThanOrEqual(height);
+				}
+				const stack = await page.getByText('GitHub Actions', { exact: true }).boundingBox();
+				expect(stack!.y + stack!.height).toBeLessThanOrEqual(height);
+			});
+		});
+	}
+});
+
+test.describe('link preview', () => {
+	test('uses a PNG or JPEG image with its size, alt and a large card', async ({ page, request }) => {
+		await page.goto('/');
+		const image = await page.locator('meta[property="og:image"]').getAttribute('content');
+		expect(image).toMatch(/^https:\/\/4before-ifc\.github\.io\/.+\.(png|jpe?g)$/);
+		const path = new URL(image!).pathname;
+		const res = await request.get(path);
+		expect(res.status()).toBe(200);
+		expect(res.headers()['content-type']).toMatch(/image\/(png|jpeg)/);
+		await expect(page.locator('meta[property="og:image:width"]')).toHaveAttribute('content', '1200');
+		await expect(page.locator('meta[property="og:image:height"]')).toHaveAttribute('content', '630');
+		await expect(page.locator('meta[property="og:image:alt"]')).toHaveAttribute('content', /\S/);
+		await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute('content', 'summary_large_image');
+	});
+});
+
+test.describe('spinning text', () => {
+	for (const locale of ['en-US', 'pt-BR']) {
+		test.describe(locale, () => {
+			test.use({ locale, reducedMotion: 'reduce' });
+
+			test('fits the circle with its own font, without squeezing letters', async ({ page }) => {
+				await page.goto('/');
+				await expect(page.locator('main')).toHaveCSS('opacity', '1');
+				await page.evaluate(() => document.fonts.ready);
+				const { natural, available, family } = await page.locator('header svg textPath').evaluate((tp) => {
+					// mede o texto sem o ajuste de espaçamento, com a mesma fonte
+					// (mesma classe do <text> original, ao lado dele)
+					const text = tp.parentElement!;
+					const probe = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+					probe.setAttribute('class', text.getAttribute('class') ?? '');
+					probe.textContent = tp.textContent;
+					text.after(probe);
+					const natural = probe.getComputedTextLength();
+					const family = getComputedStyle(probe).fontFamily;
+					probe.remove();
+					return { natural, available: Number(tp.getAttribute('textLength')), family };
+				});
+				// fonte fixa (carregada pela página), não a fonte do sistema
+				expect(family).toContain('Merriweather');
+				expect(await page.evaluate(() => document.fonts.check('700 21px Merriweather'))).toBe(true);
+				expect(natural).toBeGreaterThan(available * 0.5);
+				expect(natural).toBeLessThanOrEqual(available * 0.95);
+			});
+		});
+	}
 });

@@ -47,7 +47,8 @@
 <style>
 	.logo {
 		position: relative;
-		width: min(80vw, 420px);
+		/* quem usa o componente pode trocar o tamanho com --logo-size */
+		width: var(--logo-size, min(80vw, 420px));
 		aspect-ratio: 1;
 	}
 
@@ -66,10 +67,12 @@
 		overflow: visible;
 	}
 
+	/* Fonte fixa (carregada pela página): com a fonte do sistema, a largura do
+	   texto muda de um computador para outro e as letras podiam se sobrepor. */
 	text {
 		fill: var(--fg);
-		font-family: var(--font-body);
-		font-size: 26px;
-		font-weight: 600;
+		font-family: var(--font-title);
+		font-size: 21px;
+		font-weight: 700;
 	}
 </style>
