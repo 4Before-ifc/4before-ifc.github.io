@@ -4,7 +4,13 @@
 	import { lang } from '$lib/i18n/lang.svelte';
 	import { startIntro } from '$lib/motion';
 	import { SITE_URL } from '$lib/content/links';
+	import Engineering from '$lib/components/Engineering.svelte';
+	import Footer from '$lib/components/Footer.svelte';
 	import Hero from '$lib/components/Hero.svelte';
+	import HowItWorks from '$lib/components/HowItWorks.svelte';
+	import Problem from '$lib/components/Problem.svelte';
+	import Story from '$lib/components/Story.svelte';
+	import Team from '$lib/components/Team.svelte';
 
 	onMount(async () => {
 		lang.init();
@@ -26,4 +32,10 @@
 
 <main>
 	<Hero />
+	<Problem />
+	<HowItWorks />
+	<Engineering />
+	<Team />
+	<Story />
 </main>
+<Footer />

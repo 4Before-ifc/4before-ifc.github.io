@@ -96,3 +96,33 @@ a {
 	background: transparent;
 	color: var(--accent);
 }
+
+.section {
+	padding: clamp(4rem, 10vw, 7rem) var(--gutter);
+	border-top: 1px solid var(--line);
+}
+
+.inner {
+	max-width: var(--max);
+	margin: 0 auto;
+}
+
+.section h2 {
+	margin-bottom: 1.5rem;
+	font-size: clamp(1.75rem, 1.2rem + 2vw, 2.5rem);
+}
+
+.section h2::after {
+	content: '';
+	display: block;
+	width: 3rem;
+	height: 3px;
+	margin-top: 0.75rem;
+	background: var(--accent);
+}
+
+.lead {
+	max-width: 44rem;
+	color: var(--muted);
+	font-size: 1.1rem;
+}
