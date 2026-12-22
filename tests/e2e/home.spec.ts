@@ -223,16 +223,21 @@ test.describe('Portuguese browser, whole page', () => {
 });
 
 test.describe('first screen on phones', () => {
-	for (const { width, height, locale } of [
-		{ width: 360, height: 740, locale: 'en-US' },
-		{ width: 390, height: 844, locale: 'pt-BR' }
+	// wideFont: a fonte do sistema varia de aparelho para aparelho; a DejaVu Sans
+	// (a do runner da CI) é das mais largas.
+	for (const { width, height, locale, wideFont } of [
+		{ width: 360, height: 740, locale: 'en-US', wideFont: false },
+		{ width: 390, height: 844, locale: 'pt-BR', wideFont: false },
+		{ width: 360, height: 740, locale: 'en-US', wideFont: true },
+		{ width: 360, height: 740, locale: 'pt-BR', wideFont: true }
 	]) {
-		test.describe(`${width}x${height} ${locale}`, () => {
+		test.describe(`${width}x${height} ${locale}${wideFont ? ' wide font' : ''}`, () => {
 			test.use({ viewport: { width, height }, locale });
 
 			test('shows the stack and both repo links without scrolling', async ({ page }) => {
 				const m = locale === 'pt-BR' ? pt : en;
 				await page.goto('/');
+				if (wideFont) await page.addStyleTag({ content: ':root { --font-body: "DejaVu Sans", sans-serif; }' });
 				await expect(page.locator('main')).toHaveCSS('opacity', '1');
 				for (const name of [m.hero.coreRepo, m.hero.caixaRepo]) {
 					const box = await page.getByRole('link', { name }).boundingBox();

@@ -76,7 +76,7 @@
 	/* No celular, a logo fica menor para a stack e os repositórios caberem na
 	   primeira tela. */
 	.grid {
-		--logo-size: min(56vw, 26svh);
+		--logo-size: min(56vw, 24svh);
 		flex: 1;
 		display: grid;
 		gap: 1rem;
@@ -188,9 +188,18 @@
 			white-space: nowrap;
 		}
 
+		/* Os dois botões sempre na mesma linha, mesmo com uma fonte do sistema larga. */
+		.repos {
+			flex-wrap: nowrap;
+		}
+
 		.repos .button {
-			padding: 0.5rem 0.8rem;
-			font-size: 0.9rem;
+			flex: 1 1 0;
+			justify-content: center;
+			min-width: 0;
+			padding: 0.5rem 0.4rem;
+			font-size: 0.875rem;
+			white-space: nowrap;
 		}
 	}
 
