@@ -2,16 +2,30 @@
 <html lang="en">
 	<head>
 		<meta charset="utf-8" />
-		<link rel="icon" href="%sveltekit.assets%/favicon.png" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<link rel="icon" href="%sveltekit.assets%/favicon.png" />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&display=swap"
+			rel="stylesheet"
+		/>
+		<style>
+			/* Esconde o conteúdo até a língua ser decidida (ver startIntro em src/lib/motion.ts). */
+			.js-pending main,
+			.js-pending footer {
+				opacity: 0;
+			}
+		</style>
+		<script>
+			// Só roda com JavaScript ligado. A trava de 2 s mostra a página mesmo se o app não carregar.
+			document.documentElement.classList.add('js-pending');
+			setTimeout(function () {
+				document.documentElement.classList.remove('js-pending');
+			}, 2000);
+		</script>
 		%sveltekit.head%
 	</head>
-	<link href='https://fonts.googleapis.com/css?family=Merriweather' rel='stylesheet'>
-	<style>
-		html {
-			background-color: rgba(0, 0, 0, 0.9);
-		}
-	</style>
 	<body data-sveltekit-preload-data="hover">
 		<div style="display: contents">%sveltekit.body%</div>
 	</body>
