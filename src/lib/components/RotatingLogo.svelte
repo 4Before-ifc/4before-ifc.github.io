@@ -1,0 +1,70 @@
+<!--
+	Logo da 4Before com o texto girando em volta.
+	Componente original (Rotating.svelte) criado por Rômulo Horn; aqui reescrito
+	em Svelte 5, com tamanho fluido e respeitando prefers-reduced-motion.
+-->
+<script lang="ts">
+	import { gsap } from 'gsap';
+	import { prefersReducedMotion } from '$lib/motion';
+
+	let { text, alt = '' }: { text: string; alt?: string } = $props();
+
+	const uid = $props.id();
+	const pathId = `logo-circle-${uid}`;
+	// Circunferência do círculo de raio 200: o texto é espaçado para preenchê-lo.
+	const CIRCUMFERENCE = 2 * Math.PI * 200;
+
+	let ring: SVGSVGElement;
+
+	$effect(() => {
+		if (prefersReducedMotion()) return;
+		const spin = gsap.to(ring, {
+			rotation: -360,
+			transformOrigin: '50% 50%',
+			duration: 28,
+			repeat: -1,
+			ease: 'none'
+		});
+		return () => spin.kill();
+	});
+</script>
+
+<div class="logo">
+	<img src="/brand/logo-4before-symbol.webp" {alt} width="512" height="512" />
+	<svg bind:this={ring} viewBox="0 0 500 500" aria-hidden="true">
+		<path id={pathId} d="M50,250 a200,200 0 1,1 400,0 a200,200 0 1,1 -400,0" fill="none" />
+		<text>
+			<textPath href="#{pathId}" textLength={CIRCUMFERENCE - 6} lengthAdjust="spacing">{text}</textPath>
+		</text>
+	</svg>
+</div>
+
+<style>
+	.logo {
+		position: relative;
+		width: min(80vw, 420px);
+		aspect-ratio: 1;
+	}
+
+	img {
+		position: absolute;
+		inset: 10%;
+		width: 80%;
+		height: 80%;
+	}
+
+	svg {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		overflow: visible;
+	}
+
+	text {
+		fill: var(--fg);
+		font-family: var(--font-body);
+		font-size: 26px;
+		font-weight: 600;
+	}
+</style>
