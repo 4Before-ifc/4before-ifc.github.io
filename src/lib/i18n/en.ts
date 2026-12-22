@@ -6,6 +6,7 @@ export const en = {
 		description:
 			'Bratz is a point-of-sale system for small markets: a Flask + PostgreSQL API and a Flutter cashier app, built by the 4Before team as a technical high school project.'
 	},
+	newTab: '(opens in a new tab)',
 	toggle: {
 		label: 'Language'
 	},
@@ -36,7 +37,7 @@ export const en = {
 		diagramLabel: 'Architecture: the Flutter app talks to the Flask API, which stores data in PostgreSQL.',
 		app: {
 			title: 'BratzCAIXA',
-			body: 'Flutter app for the cashier. One BLoC per screen.'
+			body: 'Flutter app for the cashier. One bloc per feature.'
 		},
 		api: {
 			title: 'BratzCORE',
@@ -53,6 +54,7 @@ export const en = {
 			'Login, product search, a customer with a discount, cash payment with change, and the sale in the sales list.',
 		videoFallback: 'Your browser cannot play this video.',
 		galleryTitle: 'Screens',
+		closeImage: 'Close',
 		screens: {
 			login: {
 				alt: 'Bratz login screen with email and password fields.',
@@ -103,7 +105,7 @@ export const en = {
 			},
 			bloc: {
 				title: 'The whole app in BLoC',
-				body: 'Each screen has its own bloc. Screens only read state and send events; data access lives in repositories.'
+				body: 'Each feature has its own bloc. Screens only read state and send events; data access lives in repositories.'
 			},
 			license: {
 				title: 'MIT license',

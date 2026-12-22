@@ -4,8 +4,8 @@ import { pt } from '$lib/i18n/pt';
 import { team } from './team';
 
 describe('team', () => {
-	it('lists the five members in order', () => {
-		expect(team.map((p) => p.id)).toEqual(['vitor', 'schumann', 'joao', 'romulo', 'alvaro']);
+	it('lists the five members in alphabetical order', () => {
+		expect(team.map((p) => p.id)).toEqual(['alvaro', 'schumann', 'joao', 'romulo', 'vitor']);
 	});
 
 	it('links the right GitHub accounts', () => {
@@ -18,11 +18,11 @@ describe('team', () => {
 
 	it('uses full names', () => {
 		expect(team.map((p) => p.name)).toEqual([
-			'Vitor Mignoni',
+			'Álvaro Schenatto',
 			'Gabriel Schumann',
 			'João Victor Peruzzo',
 			'Rômulo Horn',
-			'Álvaro Schenatto'
+			'Vitor Mignoni'
 		]);
 	});
 

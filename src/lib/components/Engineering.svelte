@@ -18,9 +18,9 @@
 					<p>{m.items[id].body}</p>
 					<p class="links">
 						{#each links as link (link.href)}
-							<a href={link.href}>
+							<a href={link.href} target="_blank" rel="noopener noreferrer">
 								{links.length === 1 ? m.linkLabel : link.repo}<span class="sr-only">
-									· {m.items[id].title}</span
+									· {m.items[id].title}{` ${lang.m.newTab}`}</span
 								>
 							</a>
 						{/each}

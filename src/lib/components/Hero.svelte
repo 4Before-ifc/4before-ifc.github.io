@@ -39,8 +39,8 @@
 			<div data-intro>
 				<h2 class="label">{m.reposLabel}</h2>
 				<div class="repos">
-					<a class="button primary" href={CORE_URL}>{m.coreRepo}</a>
-					<a class="button" href={CAIXA_URL}>{m.caixaRepo}</a>
+					<a class="button primary" href={CORE_URL} target="_blank" rel="noopener noreferrer">{m.coreRepo}<span class="sr-only">{` ${lang.m.newTab}`}</span></a>
+					<a class="button" href={CAIXA_URL} target="_blank" rel="noopener noreferrer">{m.caixaRepo}<span class="sr-only">{` ${lang.m.newTab}`}</span></a>
 				</div>
 			</div>
 		</div>

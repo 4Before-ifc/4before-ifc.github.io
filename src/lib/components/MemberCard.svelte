@@ -1,5 +1,6 @@
 <script lang="ts">
 	import type { Member } from '$lib/content/team';
+	import { lang } from '$lib/i18n/lang.svelte';
 
 	let {
 		member,
@@ -39,8 +40,8 @@
 		<p class="role">{role}</p>
 		<p class="did">{did}</p>
 		{#if member.github}
-			<a href="https://github.com/{member.github}">
-				<span class="sr-only">{githubLabel} {member.name}: </span>@{member.github}
+			<a href="https://github.com/{member.github}" target="_blank" rel="noopener noreferrer">
+				<span class="sr-only">{githubLabel} {member.name}: </span>@{member.github}<span class="sr-only">{` ${lang.m.newTab}`}</span>
 			</a>
 		{/if}
 	</div>

@@ -10,10 +10,10 @@
 		<img src="/brand/logo-4before.webp" alt="4Before" width="600" height="149" />
 		<p class="next">{m.next}</p>
 		<ul class="links">
-			<li><a href={ORG_URL}>{m.org}</a></li>
-			<li><a href={CORE_URL}>BratzCORE</a></li>
-			<li><a href={CAIXA_URL}>BratzCAIXA</a></li>
-			<li><a href="{CORE_URL}/blob/master/LICENSE">{m.license}</a></li>
+			<li><a href={ORG_URL} target="_blank" rel="noopener noreferrer">{m.org}<span class="sr-only">{` ${lang.m.newTab}`}</span></a></li>
+			<li><a href={CORE_URL} target="_blank" rel="noopener noreferrer">BratzCORE<span class="sr-only">{` ${lang.m.newTab}`}</span></a></li>
+			<li><a href={CAIXA_URL} target="_blank" rel="noopener noreferrer">BratzCAIXA<span class="sr-only">{` ${lang.m.newTab}`}</span></a></li>
+			<li><a href="{CORE_URL}/blob/master/LICENSE" target="_blank" rel="noopener noreferrer">{m.license}<span class="sr-only">{` ${lang.m.newTab}`}</span></a></li>
 		</ul>
 	</div>
 </footer>

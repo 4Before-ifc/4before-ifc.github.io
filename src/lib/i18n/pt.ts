@@ -6,6 +6,7 @@ export const pt = {
 		description:
 			'O Bratz é um sistema de frente de caixa para mercados pequenos: uma API em Flask + PostgreSQL e um app de caixa em Flutter, feitos pelo grupo 4Before como trabalho do ensino médio técnico.'
 	},
+	newTab: '(abre em nova aba)',
 	toggle: {
 		label: 'Idioma'
 	},
@@ -36,7 +37,7 @@ export const pt = {
 		diagramLabel: 'Arquitetura: o app em Flutter conversa com a API em Flask, que guarda os dados no PostgreSQL.',
 		app: {
 			title: 'BratzCAIXA',
-			body: 'App do caixa em Flutter. Um BLoC por tela.'
+			body: 'App do caixa em Flutter. Um bloc por funcionalidade.'
 		},
 		api: {
 			title: 'BratzCORE',
@@ -53,6 +54,7 @@ export const pt = {
 			'Login, busca de produto, cliente com desconto, pagamento em dinheiro com troco e a venda na lista de vendas.',
 		videoFallback: 'Seu navegador não consegue tocar este vídeo.',
 		galleryTitle: 'Telas',
+		closeImage: 'Fechar',
 		screens: {
 			login: {
 				alt: 'Tela de login do Bratz com os campos de e-mail e senha.',
@@ -103,7 +105,7 @@ export const pt = {
 			},
 			bloc: {
 				title: 'O app inteiro em BLoC',
-				body: 'Cada tela tem o seu bloc. As telas só leem o estado e disparam eventos; o acesso aos dados fica nos repositórios.'
+				body: 'Cada funcionalidade tem o seu bloc. As telas só leem o estado e disparam eventos; o acesso aos dados fica nos repositórios.'
 			},
 			license: {
 				title: 'Licença MIT',

@@ -13,6 +13,31 @@
 	// sempre: um vídeo em loop que toca sozinho precisa de um jeito de pausar.
 	let autoplay = $state(false);
 
+	// Visualizador das telas. Sem JavaScript, o link abre o arquivo da imagem.
+	// Com JavaScript, abre num <dialog> modal: o X, o Esc ou um clique fora fecham.
+	let viewer: HTMLDialogElement;
+	let shown = $state<ScreenId | null>(null);
+	let opener: HTMLElement | null = null;
+
+	function openScreen(event: MouseEvent, id: ScreenId) {
+		// Ctrl/Cmd/Shift/clique do meio continuam abrindo o arquivo em outra aba.
+		if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+		event.preventDefault();
+		opener = event.currentTarget as HTMLElement;
+		shown = id;
+		viewer.showModal();
+	}
+
+	function onViewerClose() {
+		shown = null;
+		opener?.focus();
+	}
+
+	function onViewerClick(event: MouseEvent) {
+		// O <dialog> ocupa a tela toda; clicar nele (e não na imagem) é clicar fora.
+		if (event.target === viewer) viewer.close();
+	}
+
 	onMount(() => {
 		if (prefersReducedMotion()) return;
 		autoplay = true;
@@ -73,7 +98,7 @@
 			{#each SCREENS as id (id)}
 				<li use:reveal>
 					<figure>
-						<a href="/media/screens/{id}.webp">
+						<a href="/media/screens/{id}.webp" onclick={(e) => openScreen(e, id)}>
 							<img
 								src="/media/screens/{id}.webp"
 								alt={m.screens[id].alt}
@@ -89,6 +114,26 @@
 		</ul>
 	</div>
 </section>
+
+<dialog
+	bind:this={viewer}
+	class="viewer"
+	aria-labelledby="viewer-caption"
+	onclose={onViewerClose}
+	onclick={onViewerClick}
+>
+	<button type="button" class="close" aria-label={m.closeImage} onclick={() => viewer.close()}>
+		<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+			<path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" />
+		</svg>
+	</button>
+	<figure>
+		{#if shown}
+			<img src="/media/screens/{shown}.webp" alt={m.screens[shown].alt} width="1280" height="800" />
+		{/if}
+		<figcaption id="viewer-caption">{shown ? m.screens[shown].caption : ''}</figcaption>
+	</figure>
+</dialog>
 
 <style>
 	.diagram {
@@ -242,5 +287,73 @@
 
 	.gallery a:hover img {
 		border-color: var(--accent);
+	}
+
+	.gallery a {
+		cursor: zoom-in;
+	}
+
+	/* O <dialog> cobre a tela inteira; a figura fica no centro. */
+	.viewer {
+		width: 100%;
+		max-width: none;
+		height: 100%;
+		max-height: none;
+		padding: 4rem 0.5rem 1rem;
+		border: 0;
+		background: transparent;
+		color: var(--fg);
+	}
+
+	.viewer[open] {
+		display: grid;
+		place-items: center;
+	}
+
+	.viewer::backdrop {
+		background: rgb(0 0 0 / 0.94);
+	}
+
+	.viewer figure {
+		max-width: min(100%, 1280px);
+		margin: 0;
+	}
+
+	.viewer img {
+		width: auto;
+		max-width: 100%;
+		height: auto;
+		max-height: calc(100svh - 8rem);
+		margin: 0 auto;
+		border: 1px solid var(--line);
+		border-radius: 8px;
+	}
+
+	.viewer figcaption {
+		text-align: center;
+	}
+
+	.close {
+		position: fixed;
+		top: 1rem;
+		right: 1rem;
+		display: grid;
+		place-items: center;
+		width: 2.75rem;
+		height: 2.75rem;
+		border: 1px solid var(--line);
+		border-radius: 50%;
+		background: var(--bg-raised);
+		color: var(--fg);
+		cursor: pointer;
+	}
+
+	.close:hover {
+		border-color: var(--accent);
+		color: var(--accent);
+	}
+
+	:global(html:has(.viewer[open])) {
+		overflow: hidden;
 	}
 </style>

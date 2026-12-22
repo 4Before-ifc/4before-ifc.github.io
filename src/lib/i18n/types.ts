@@ -21,6 +21,8 @@ export interface Messages {
 		title: string;
 		description: string;
 	};
+	/** Aviso para leitores de tela nos links que abrem em outra aba. */
+	newTab: string;
 	toggle: {
 		/** Nome do grupo de botões de idioma, para leitores de tela. */
 		label: string;
@@ -54,6 +56,7 @@ export interface Messages {
 		videoCaption: string;
 		videoFallback: string;
 		galleryTitle: string;
+		closeImage: string;
 		screens: Record<ScreenId, { alt: string; caption: string }>;
 	};
 	engineering: {

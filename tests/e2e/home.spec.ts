@@ -292,3 +292,68 @@ test.describe('spinning text', () => {
 		});
 	}
 });
+
+test.describe('external links', () => {
+	test.use({ locale: 'en-US' });
+
+	test('open in a new tab, safely, and say so to screen readers', async ({ page }) => {
+		await page.goto('/');
+		const links = page.locator('a[href^="http"]');
+		expect(await links.count()).toBeGreaterThan(10);
+		for (const link of await links.all()) {
+			const href = await link.getAttribute('href');
+			await expect(link, href!).toHaveAttribute('target', '_blank');
+			await expect(link, href!).toHaveAttribute('rel', /noopener/);
+			await expect(link, href!).toHaveAccessibleName(new RegExp(en.newTab.replace(/[()]/g, '\\$&')));
+		}
+	});
+});
+
+test.describe('screen viewer', () => {
+	test.use({ locale: 'en-US' });
+
+	test('opens a screen in place and closes with the X, Esc or a click outside', async ({ page }) => {
+		await page.goto('/');
+		const gallery = page.getByRole('list', { name: en.how.galleryTitle });
+		const first = gallery.getByRole('link').first();
+		const src = await first.locator('img').getAttribute('src');
+		const dialog = page.getByRole('dialog');
+		const close = dialog.getByRole('button', { name: en.how.closeImage });
+
+		await first.click();
+		await expect(page).toHaveURL(/\/$/);
+		await expect(dialog).toBeVisible();
+		await expect(dialog.locator('img')).toHaveAttribute('src', src!);
+		await expect(dialog.locator('img')).toHaveAttribute('alt', /\S/);
+		await expect(close).toBeFocused();
+
+		await page.keyboard.press('Escape');
+		await expect(dialog).toBeHidden();
+		await expect(first).toBeFocused();
+
+		await first.click();
+		await expect(dialog).toBeVisible();
+		await close.click();
+		await expect(dialog).toBeHidden();
+
+		await first.click();
+		await expect(dialog).toBeVisible();
+		await page.mouse.click(5, 5);
+		await expect(dialog).toBeHidden();
+	});
+
+	test('in Portuguese, the close button is in Portuguese', async ({ page }) => {
+		await page.goto('/');
+		await page.getByRole('button', { name: 'PT' }).click();
+		await page.getByRole('list', { name: pt.how.galleryTitle }).getByRole('link').first().click();
+		await expect(page.getByRole('dialog').getByRole('button', { name: pt.how.closeImage })).toBeVisible();
+	});
+});
+
+test.describe('text selection', () => {
+	test('uses the accent color', async ({ page }) => {
+		await page.goto('/');
+		const bg = await page.evaluate(() => getComputedStyle(document.body, '::selection').backgroundColor);
+		expect(bg).toBe('rgb(235, 187, 54)');
+	});
+});
