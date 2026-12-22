@@ -1,0 +1,55 @@
+:root {
+	--bg: #121212;
+	--bg-raised: #1c1c1c;
+	--fg: #f2f2f2;
+	--muted: #a8a8a8;
+	--line: #2e2e2e;
+	--accent: #ebbb36;
+	--font-title: 'Merriweather', Georgia, serif;
+	--font-body: system-ui, sans-serif;
+	color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+}
+
+html {
+	background: var(--bg);
+	color: var(--fg);
+	font-family: var(--font-body);
+	line-height: 1.6;
+	-webkit-text-size-adjust: 100%;
+}
+
+body {
+	min-height: 100vh;
+	overflow-x: hidden;
+}
+
+h1,
+h2,
+h3 {
+	font-family: var(--font-title);
+	line-height: 1.2;
+}
+
+img,
+svg,
+video {
+	display: block;
+	max-width: 100%;
+}
+
+a {
+	color: var(--accent);
+}
+
+:focus-visible {
+	outline: 2px solid var(--accent);
+	outline-offset: 3px;
+}

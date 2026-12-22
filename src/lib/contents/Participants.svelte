@@ -1,1 +1,0 @@
-<!-- Terceira parte do figma -->
