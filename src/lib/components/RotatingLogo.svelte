@@ -14,13 +14,14 @@
 	// Circunferência do círculo de raio 200: o texto é espaçado para preenchê-lo.
 	const CIRCUMFERENCE = 2 * Math.PI * 200;
 
-	let ring: SVGSVGElement;
+	// Gira só o texto, dentro do SVG: a caixa do SVG não muda e não vaza da tela.
+	let ring: SVGGElement;
 
 	$effect(() => {
 		if (prefersReducedMotion()) return;
 		const spin = gsap.to(ring, {
 			rotation: -360,
-			transformOrigin: '50% 50%',
+			svgOrigin: '250 250',
 			duration: 28,
 			repeat: -1,
 			ease: 'none'
@@ -31,11 +32,15 @@
 
 <div class="logo">
 	<img src="/brand/logo-4before-symbol.webp" {alt} width="512" height="512" />
-	<svg bind:this={ring} viewBox="0 0 500 500" aria-hidden="true">
-		<path id={pathId} d="M50,250 a200,200 0 1,1 400,0 a200,200 0 1,1 -400,0" fill="none" />
-		<text>
-			<textPath href="#{pathId}" textLength={CIRCUMFERENCE - 6} lengthAdjust="spacing">{text}</textPath>
-		</text>
+	<svg viewBox="0 0 500 500" aria-hidden="true">
+		<g bind:this={ring}>
+			<path id={pathId} d="M50,250 a200,200 0 1,1 400,0 a200,200 0 1,1 -400,0" fill="none" />
+			<text>
+				<textPath href="#{pathId}" textLength={CIRCUMFERENCE - 6} lengthAdjust="spacing"
+					>{text}</textPath
+				>
+			</text>
+		</g>
 	</svg>
 </div>
 

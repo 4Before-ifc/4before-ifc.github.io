@@ -7,8 +7,7 @@ export const en = {
 			'Bratz is a point-of-sale system for small markets: a Flask + PostgreSQL API and a Flutter cashier app, built by the 4Before team as a technical high school project.'
 	},
 	toggle: {
-		label: 'Mudar para português',
-		switchTo: 'PT'
+		label: 'Language'
 	},
 	hero: {
 		eyebrow: 'A technical high school project by 4Before',

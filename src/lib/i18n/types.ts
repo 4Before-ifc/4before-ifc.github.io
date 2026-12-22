@@ -22,10 +22,8 @@ export interface Messages {
 		description: string;
 	};
 	toggle: {
-		/** aria-label do botão: "Switch to Portuguese" / "Mudar para inglês". */
+		/** Nome do grupo de botões de idioma, para leitores de tela. */
 		label: string;
-		/** Texto visível: a língua para a qual o botão troca. */
-		switchTo: string;
 	};
 	hero: {
 		eyebrow: string;

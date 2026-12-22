@@ -15,7 +15,12 @@ test.describe('language', () => {
 
 		test('the toggle switches to Portuguese and remembers it', async ({ page }) => {
 			await page.goto('/');
-			await page.getByRole('button', { name: en.toggle.label }).click();
+			// o nome do grupo muda com a língua
+			const toggle = page.getByRole('group', { name: new RegExp(`${en.toggle.label}|${pt.toggle.label}`) });
+			await expect(toggle.getByRole('button', { name: 'EN' })).toHaveAttribute('aria-pressed', 'true');
+			await toggle.getByRole('button', { name: 'PT' }).click();
+			await expect(toggle.getByRole('button', { name: 'PT' })).toHaveAttribute('aria-pressed', 'true');
+			await expect(toggle.getByRole('button', { name: 'EN' })).toHaveAttribute('aria-pressed', 'false');
 			await expect(page.getByText(pt.hero.tagline)).toBeVisible();
 			await expect(page.locator('html')).toHaveAttribute('lang', 'pt-BR');
 			await page.reload();
@@ -106,5 +111,112 @@ test.describe('sections', () => {
 			for (const banned of ['24h', 'Quero conhecer', 'Q&A']) expect(text).not.toContain(banned);
 			await context.close();
 		}
+	});
+});
+
+test.describe('phone 360 px', () => {
+	test.use({ viewport: { width: 360, height: 740 }, locale: 'en-US' });
+
+	test('has no horizontal scroll and the logo fits', async ({ page }) => {
+		await page.goto('/');
+		await expect(page.locator('main')).toHaveCSS('opacity', '1');
+		// lê em vários momentos da rotação
+		for (let i = 0; i < 4; i++) {
+			expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
+			const box = await page.locator('header svg').first().boundingBox();
+			expect(box!.width).toBeLessThanOrEqual(360);
+			await page.waitForTimeout(700);
+		}
+	});
+});
+
+test.describe('reduced motion', () => {
+	test.use({ reducedMotion: 'reduce', locale: 'en-US' });
+
+	test('shows everything without animation', async ({ page }) => {
+		await page.goto('/');
+		await expect(page.locator('main')).toHaveCSS('opacity', '1');
+		for (const section of await page.locator('section').all()) {
+			await expect(section).toBeVisible();
+			const hidden = await section.evaluate((el) =>
+				[el, ...el.querySelectorAll('*')]
+					// <source> e afins não são renderizados e não têm opacidade calculada
+					.filter((e) => e.getClientRects().length > 0)
+					.filter((e) => getComputedStyle(e).opacity !== '1').length
+			);
+			expect(hidden).toBe(0);
+		}
+
+		const logo = page.locator('header svg').first();
+		const before = await logo.evaluate((el) => el.outerHTML + getComputedStyle(el).transform);
+		await page.waitForTimeout(1000);
+		const after = await logo.evaluate((el) => el.outerHTML + getComputedStyle(el).transform);
+		expect(after).toBe(before);
+
+		const video = page.locator('video');
+		await expect(video).not.toHaveAttribute('autoplay');
+		await expect(video).toHaveAttribute('controls');
+		expect(await video.evaluate((v: HTMLVideoElement) => v.paused)).toBe(true);
+	});
+});
+
+test.describe('motion allowed', () => {
+	test.use({ locale: 'en-US' });
+
+	test('the video plays on its own and the logo spins', async ({ page }) => {
+		await page.goto('/');
+		const video = page.locator('video');
+		await expect(video).toHaveAttribute('autoplay');
+		await expect(video).not.toHaveAttribute('controls');
+
+		const logo = page.locator('header svg').first();
+		const before = await logo.evaluate((el) => el.outerHTML + getComputedStyle(el).transform);
+		await page.waitForTimeout(500);
+		const after = await logo.evaluate((el) => el.outerHTML + getComputedStyle(el).transform);
+		expect(after).not.toBe(before);
+	});
+});
+
+test.describe('keyboard', () => {
+	test.use({ locale: 'en-US' });
+
+	test('reaches the language toggle and both repos with a visible focus', async ({ page }) => {
+		await page.goto('/');
+		await expect(page.locator('main')).toHaveCSS('opacity', '1');
+		const wanted = new Set(['PT', en.hero.coreRepo, en.hero.caixaRepo]);
+		for (let i = 0; i < 10 && wanted.size > 0; i++) {
+			await page.keyboard.press('Tab');
+			const focused = await page.evaluate(() => {
+				const el = document.activeElement as HTMLElement;
+				const style = getComputedStyle(el);
+				return {
+					// texto visível (sem o nome completo da língua, que é só para leitores de tela)
+					name: [...el.childNodes]
+						.filter((n) => !(n instanceof HTMLElement && n.classList.contains('sr-only')))
+						.map((n) => n.textContent)
+						.join('')
+						.trim(),
+					outline: style.outlineStyle,
+					width: style.outlineWidth
+				};
+			});
+			if (wanted.has(focused.name)) {
+				expect(focused.outline, focused.name).not.toBe('none');
+				expect(focused.width, focused.name).not.toBe('0px');
+				wanted.delete(focused.name);
+			}
+		}
+		expect([...wanted]).toEqual([]);
+	});
+});
+
+test.describe('Portuguese browser, whole page', () => {
+	test.use({ locale: 'pt-BR' });
+
+	test('uses the Portuguese title and texts', async ({ page }) => {
+		await page.goto('/');
+		await expect(page).toHaveTitle(pt.meta.title);
+		await expect(page.getByRole('heading', { level: 2, name: pt.team.title })).toBeAttached();
+		await expect(page.getByRole('contentinfo')).toContainText(pt.footer.next);
 	});
 });

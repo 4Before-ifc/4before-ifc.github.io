@@ -7,8 +7,7 @@ export const pt = {
 			'O Bratz é um sistema de frente de caixa para mercados pequenos: uma API em Flask + PostgreSQL e um app de caixa em Flutter, feitos pelo grupo 4Before como trabalho do ensino médio técnico.'
 	},
 	toggle: {
-		label: 'Switch to English',
-		switchTo: 'EN'
+		label: 'Idioma'
 	},
 	hero: {
 		eyebrow: 'Um trabalho do ensino médio técnico, feito pela 4Before',
